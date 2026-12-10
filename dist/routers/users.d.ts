@@ -172,6 +172,17 @@ export declare const usersRouter: import("@trpc/server").TRPCBuiltRouter<{
         meta: object;
         errorShape: import("@trpc/server").TRPCDefaultErrorShape;
     }>;
+    /** Get email preferences */
+    preferences: import("@trpc/server").TRPCQueryProcedure<{
+        input: void;
+        output: {
+            emailWeeklyReports: boolean;
+            emailUsageAlerts: boolean;
+            emailProductUpdates: boolean;
+        };
+        meta: object;
+        errorShape: import("@trpc/server").TRPCDefaultErrorShape;
+    }>;
     /** Update email preferences */
     updatePreferences: import("@trpc/server").TRPCMutationProcedure<{
         input: {

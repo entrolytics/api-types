@@ -1085,6 +1085,16 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
             meta: object;
             errorShape: import("@trpc/server").TRPCDefaultErrorShape;
         }>;
+        preferences: import("@trpc/server").TRPCQueryProcedure<{
+            input: void;
+            output: {
+                emailWeeklyReports: boolean;
+                emailUsageAlerts: boolean;
+                emailProductUpdates: boolean;
+            };
+            meta: object;
+            errorShape: import("@trpc/server").TRPCDefaultErrorShape;
+        }>;
         updatePreferences: import("@trpc/server").TRPCMutationProcedure<{
             input: {
                 emailProductUpdates?: boolean | undefined;
@@ -2208,6 +2218,7 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
                     orgId?: string | undefined;
                 };
                 output: {
+                    alertLevelSent: number;
                     createdAt: Date;
                     customEvents: number | null;
                     eventsCount: number | null;

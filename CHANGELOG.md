@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- Declarations for `users.preferences` (read the weekly report, usage alert and product update email
+  preferences).
+
+### Changed
+
+- Billing usage records carry `alertLevelSent` (the usage alert level already emailed this period).
+- Built against `@trpc/server` 11.36.9, `@entrolytics/config` 5.2.0 and `@entrolytics/protocol` 4.1.1.
+
 ## [7.1.0] - 2026-11-28
 
 ### Added

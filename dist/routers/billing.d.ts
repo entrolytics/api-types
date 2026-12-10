@@ -50,6 +50,7 @@ export declare const billingRouter: import("@trpc/server").TRPCBuiltRouter<{
                 orgId?: string | undefined;
             };
             output: {
+                alertLevelSent: number;
                 createdAt: Date;
                 customEvents: number | null;
                 eventsCount: number | null;
