@@ -144,7 +144,7 @@ export declare const reportsRouter: import("@trpc/server").TRPCBuiltRouter<{
             cohorts: {
                 date: string;
                 count: number;
-                returnRate: number[];
+                returnRate: Array<number | null>;
             }[];
             measuredPopulation: string;
             periods: string[];
@@ -158,16 +158,17 @@ export declare const reportsRouter: import("@trpc/server").TRPCBuiltRouter<{
             endDate: Date;
             startDate: Date;
             websiteId: string;
+            reportId?: string | undefined;
         };
         output: {
             goals: {
-                conversionRate: number;
-                current: number;
                 id: string;
                 name: string;
-                target: number;
-                type: string;
+                type: "duration" | "event" | "pageview" | "pageviews_per_session";
                 value: string;
+                target: number;
+                current: number;
+                conversionRate: number;
             }[];
         };
         meta: object;
@@ -176,12 +177,26 @@ export declare const reportsRouter: import("@trpc/server").TRPCBuiltRouter<{
     /** CREATE GOAL */
     createGoal: import("@trpc/server").TRPCMutationProcedure<{
         input: {
+            websiteId: string;
             name: string;
             target: number;
-            type: "duration" | "event" | "pageview" | "pageviews_per_session";
+        } & ({
+            type: "pageview" | "path";
             value: string;
-            websiteId: string;
-        };
+            target?: number | undefined;
+        } | {
+            type: "event";
+            value: string;
+            target?: number | undefined;
+        } | {
+            type: "duration";
+            value: string;
+            target?: number | undefined;
+        } | {
+            type: "pageviews_per_session";
+            value: string;
+            target?: number | undefined;
+        });
         output: {
             conversionRate: number;
             current: number;

@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [8.0.0] - 2026-12-15
+
+### Changed
+
+- **Breaking:** `reports.retention` returns `returnRate` as `Array<number | null>`; `null` marks a
+  week outside the observed period.
+- **Breaking:** organization invitations type `role` as `'admin' | 'member' | 'viewer'` and add the
+  `'sending'` status.
+- **Breaking:** `reports.createGoal` takes a goal config discriminated by `type` (`'path'` is
+  accepted as an alias of `'pageview'`, `target` is an optional positive integer) and returns the
+  goal's `type` as a union; `billing` checkout returns a non-null `url`.
+- `reports.listGoals` accepts an optional `reportId`; funnel steps accept optional `id` and `label`.
+
 ## [7.3.0] - 2026-12-15
 
 ### Added

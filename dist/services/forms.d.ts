@@ -70,8 +70,6 @@ export declare const FormsService: {
         errorMessage?: string;
         success?: boolean;
     }): FormEventInsertRow;
-    /** Insert a batch of form events directly to ClickHouse */
-    insertBatch(events: FormEventInsertRow[]): Promise<void>;
     /** Get form conversion overview */
     getConversions(websiteId: string, startDate: Date, endDate: Date): Promise<FormConversion[]>;
     /** Get field-level metrics for a form */

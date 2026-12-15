@@ -117,7 +117,7 @@ export interface AnalyticsFilters {
 }
 export declare class AnalyticsService {
     /** Overview statistics with comparison period */
-    static getOverview(websiteId: string, startDate: Date, endDate: Date, filters?: AnalyticsFilters): Promise<{
+    static getOverview(websiteId: string, startDate: Date, endDate: Date, filters?: AnalyticsFilters, earliest?: Date | null): Promise<{
         bounces: number;
         comparison: {
             pageviews: number;

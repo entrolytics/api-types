@@ -121,16 +121,16 @@ export declare const orgsRouter: import("@trpc/server").TRPCBuiltRouter<{
                 role: "admin" | "member" | "viewer";
             };
             output: {
-                acceptUrl: string;
                 createdAt: Date;
                 email: string;
                 expiresAt: Date;
                 id: string;
                 invitedBy: string | null;
                 orgId: string;
-                role: string;
-                status: "accepted" | "expired" | "pending";
+                role: "admin" | "member" | "viewer";
+                status: "accepted" | "expired" | "pending" | "sending";
                 token: string;
+                acceptUrl: string;
             };
             meta: object;
             errorShape: import("@trpc/server").TRPCDefaultErrorShape;
@@ -145,8 +145,8 @@ export declare const orgsRouter: import("@trpc/server").TRPCBuiltRouter<{
                 expiresAt: Date;
                 orgId: string;
                 orgName: string;
-                role: string;
-                status: "accepted" | "expired" | "pending";
+                role: "admin" | "member" | "viewer";
+                status: "accepted" | "expired" | "pending" | "sending";
                 usable: boolean;
             };
             meta: object;

@@ -152,7 +152,7 @@ export declare const websitesRouter: import("@trpc/server").TRPCBuiltRouter<{
             deletedAt: Date | null;
             createdAt: Date;
             updatedAt: Date;
-        } | undefined;
+        };
         meta: object;
         errorShape: import("@trpc/server").TRPCDefaultErrorShape;
     }>;

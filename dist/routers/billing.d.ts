@@ -140,7 +140,7 @@ export declare const billingRouter: import("@trpc/server").TRPCBuiltRouter<{
             };
             output: {
                 sessionId: string;
-                url: string | null;
+                url: string;
             };
             meta: object;
             errorShape: import("@trpc/server").TRPCDefaultErrorShape;

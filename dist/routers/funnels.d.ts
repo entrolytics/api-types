@@ -32,6 +32,8 @@ export declare const funnelsRouter: import("@trpc/server").TRPCBuiltRouter<{
             steps: {
                 type: "event" | "pageview";
                 value: string;
+                id?: string | undefined;
+                label?: string | undefined;
             }[];
             timeWindow?: number | undefined;
             websiteId: string;

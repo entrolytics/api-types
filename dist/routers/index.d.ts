@@ -369,6 +369,8 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
                 steps: {
                     type: "event" | "pageview";
                     value: string;
+                    id?: string | undefined;
+                    label?: string | undefined;
                 }[];
                 timeWindow?: number | undefined;
                 websiteId: string;
@@ -412,7 +414,7 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
                 cohorts: {
                     date: string;
                     count: number;
-                    returnRate: number[];
+                    returnRate: Array<number | null>;
                 }[];
                 measuredPopulation: string;
                 periods: string[];
@@ -425,16 +427,17 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
                 endDate: Date;
                 startDate: Date;
                 websiteId: string;
+                reportId?: string | undefined;
             };
             output: {
                 goals: {
-                    conversionRate: number;
-                    current: number;
                     id: string;
                     name: string;
-                    target: number;
-                    type: string;
+                    type: "duration" | "event" | "pageview" | "pageviews_per_session";
                     value: string;
+                    target: number;
+                    current: number;
+                    conversionRate: number;
                 }[];
             };
             meta: object;
@@ -442,12 +445,26 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
         }>;
         createGoal: import("@trpc/server").TRPCMutationProcedure<{
             input: {
+                websiteId: string;
                 name: string;
                 target: number;
-                type: "duration" | "event" | "pageview" | "pageviews_per_session";
+            } & ({
+                type: "pageview" | "path";
                 value: string;
-                websiteId: string;
-            };
+                target?: number | undefined;
+            } | {
+                type: "event";
+                value: string;
+                target?: number | undefined;
+            } | {
+                type: "duration";
+                value: string;
+                target?: number | undefined;
+            } | {
+                type: "pageviews_per_session";
+                value: string;
+                target?: number | undefined;
+            });
             output: {
                 conversionRate: number;
                 current: number;
@@ -1286,7 +1303,7 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
                 deletedAt: Date | null;
                 createdAt: Date;
                 updatedAt: Date;
-            } | undefined;
+            };
             meta: object;
             errorShape: import("@trpc/server").TRPCDefaultErrorShape;
         }>;
@@ -1480,16 +1497,16 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
                     role: "admin" | "member" | "viewer";
                 };
                 output: {
-                    acceptUrl: string;
                     createdAt: Date;
                     email: string;
                     expiresAt: Date;
                     id: string;
                     invitedBy: string | null;
                     orgId: string;
-                    role: string;
-                    status: "accepted" | "expired" | "pending";
+                    role: "admin" | "member" | "viewer";
+                    status: "accepted" | "expired" | "pending" | "sending";
                     token: string;
+                    acceptUrl: string;
                 };
                 meta: object;
                 errorShape: import("@trpc/server").TRPCDefaultErrorShape;
@@ -1503,8 +1520,8 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
                     expiresAt: Date;
                     orgId: string;
                     orgName: string;
-                    role: string;
-                    status: "accepted" | "expired" | "pending";
+                    role: "admin" | "member" | "viewer";
+                    status: "accepted" | "expired" | "pending" | "sending";
                     usable: boolean;
                 };
                 meta: object;
@@ -2306,7 +2323,7 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
                 };
                 output: {
                     sessionId: string;
-                    url: string | null;
+                    url: string;
                 };
                 meta: object;
                 errorShape: import("@trpc/server").TRPCDefaultErrorShape;
