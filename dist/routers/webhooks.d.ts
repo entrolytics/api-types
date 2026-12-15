@@ -61,9 +61,11 @@ export declare const webhooksRouter: import("@trpc/server").TRPCBuiltRouter<{
     /**
      * Create webhook. The response is the only one besides rotation that carries the secret.
      *
-     * Without a `websiteId` the webhook goes to the first website the caller can list (in `orgId`
-     * when given). Attaching a webhook writes the website's configuration, so the caller needs the
-     * write minimum on it. The webhook belongs to the website's owner.
+     * Without a `websiteId` the webhook goes to the first website the caller can list in `orgId`, or
+     * in the organization active in the caller's session when none is given: the same scope `list`
+     * uses, so a webhook created without arguments shows up in the list that follows. Attaching a
+     * webhook writes the website's configuration, so the caller needs the write minimum on it. The
+     * webhook belongs to the website's owner.
      */
     create: import("@trpc/server").TRPCMutationProcedure<{
         input: {

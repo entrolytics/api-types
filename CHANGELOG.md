@@ -5,6 +5,22 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [7.3.0] - 2026-12-15
+
+### Added
+
+- Declarations for the `notifications` router (in-app notification centre): `list`, `unreadCount`,
+  `markRead`, `markAllRead` and `remove`.
+
+### Changed
+
+- `webhooks.create` falls back to the caller's active organization when no `orgId` is given.
+- Built against `@trpc/server` 11.36.15 and `fastify` 6.0.0-alpha.7.
+
+### Removed
+
+- Declaration files of the API's integration tests, which had been published by mistake.
+
 ## [7.2.0] - 2026-12-10
 
 ### Added
