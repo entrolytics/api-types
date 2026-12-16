@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [8.1.0] - 2026-12-16
+
 ### Added
 
 - `analytics.timeseries` rows carry `visits` (sessions that started in the bucket), `bounces` (of
@@ -83,7 +85,10 @@ All notable changes to this project are documented in this file. The format foll
   report; pixel stats report, slug validation and consolidated REST/tRPC procedures).
 - Requires `@entrolytics/config` and `@entrolytics/protocol` 4.1.0; `@trpc/server` 11.31.
 
-[Unreleased]: https://github.com/entrolytics/api-types/compare/v7.2.0...HEAD
+[Unreleased]: https://github.com/entrolytics/api-types/compare/v8.1.0...HEAD
+[8.1.0]: https://github.com/entrolytics/api-types/compare/v8.0.0...v8.1.0
+[8.0.0]: https://github.com/entrolytics/api-types/compare/v7.3.0...v8.0.0
+[7.3.0]: https://github.com/entrolytics/api-types/compare/v7.2.0...v7.3.0
 [7.2.0]: https://github.com/entrolytics/api-types/compare/v7.1.0...v7.2.0
 [7.1.0]: https://github.com/entrolytics/api-types/compare/v7.0.0...v7.1.0
 [7.0.0]: https://github.com/entrolytics/api-types/compare/v6.0.3...v7.0.0
