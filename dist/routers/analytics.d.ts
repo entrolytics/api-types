@@ -96,6 +96,9 @@ export declare const analyticsRouter: import("@trpc/server").TRPCBuiltRouter<{
             pageviews: number;
             sessions: number;
             visitors: number;
+            visits: number;
+            bounces: number;
+            total_time: number;
         }[];
         meta: object;
         errorShape: import("@trpc/server").TRPCDefaultErrorShape;

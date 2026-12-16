@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- `analytics.timeseries` rows carry `visits` (sessions that started in the bucket), `bounces` (of
+  those, the ones with a single pageview) and `total_time` (their first-to-last seconds, summed), so
+  a bucket's bounce rate and average duration can be drawn.
+
 ## [8.0.0] - 2026-12-15
 
 ### Changed

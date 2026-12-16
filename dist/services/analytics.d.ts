@@ -7,6 +7,9 @@ export declare const timeseriesRowSchema: z.ZodObject<{
     pageviews: z.ZodNumber;
     sessions: z.ZodNumber;
     visitors: z.ZodNumber;
+    visits: z.ZodNumber;
+    bounces: z.ZodNumber;
+    total_time: z.ZodNumber;
 }, z.core.$strip>;
 export type AnalyticsTimeseriesRow = z.infer<typeof timeseriesRowSchema>;
 export interface SessionDetailResult {
@@ -141,6 +144,9 @@ export declare class AnalyticsService {
         pageviews: number;
         sessions: number;
         visitors: number;
+        visits: number;
+        bounces: number;
+        total_time: number;
     }[]>;
     /** Top pages */
     /**
