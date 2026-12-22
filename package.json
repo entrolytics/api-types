@@ -23,7 +23,7 @@
   "dependencies": {
     "@entrolytics/config": "workspace:^",
     "@entrolytics/protocol": "workspace:^",
-    "@trpc/server": "^11.36.15",
+    "@trpc/server": "^11.37.2",
     "fastify": "^6.0.0-alpha.7",
     "zod": "^4.6.7"
   },
